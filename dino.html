@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Dino Game</title>
+
+<style>
+body{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:#f4f4f4;
+  font-family:sans-serif;
+}
+
+#game{
+  width:800px;
+  height:200px;
+  border:2px solid black;
+  position:relative;
+  overflow:hidden;
+  background:white;
+}
+
+#dino{
+  width:40px;
+  height:40px;
+  background:green;
+  position:absolute;
+  bottom:0;
+  left:50px;
+}
+
+#cactus{
+  width:25px;
+  height:50px;
+  background:darkgreen;
+  position:absolute;
+  bottom:0;
+  right:-30px;
+  animation:move 2s linear infinite;
+}
+
+@keyframes move{
+  from{ right:-30px; }
+  to{ right:100%; }
+}
+
+.jump{
+  animation:jump 0.5s;
+}
+
+@keyframes jump{
+  0%{ bottom:0 }
+  50%{ bottom:90px }
+  100%{ bottom:0 }
+}
+
+#score{
+  position:absolute;
+  top:10px;
+  right:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+<div id="dino"></div>
+<div id="cactus"></div>
+<div id="score">0</div>
+
+</div>
+
+<script>
+let dino = document.getElementById("dino")
+let cactus = document.getElementById("cactus")
+let score = document.getElementById("score")
+
+let points = 0
+
+document.addEventListener("keydown", function(e){
+  if(e.code === "Space"){
+    jump()
+  }
+})
+
+function jump(){
+  if(!dino.classList.contains("jump")){
+    dino.classList.add("jump")
+
+    setTimeout(function(){
+      dino.classList.remove("jump")
+    },500)
+  }
+}
+
+setInterval(function(){
+
+  let dinoBottom = parseInt(window.getComputedStyle(dino).getPropertyValue("bottom"))
+  let cactusRight = parseInt(window.getComputedStyle(cactus).getPropertyValue("right"))
+
+  if(cactusRight > 700 && cactusRight < 760 && dinoBottom < 40){
+    alert("O'yin tugadi! Score: " + points)
+    location.reload()
+  }
+
+},10)
+
+setInterval(function(){
+  points++
+  score.innerHTML = points
+},200)
+
+</script>
+
+</body>
+</html>
